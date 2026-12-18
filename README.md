@@ -1,35 +1,62 @@
 # APARUC
 
-Sitio corporativo en React, TypeScript, Vite, Tailwind CSS, Lucide y Motion.
+Sitio de APARUC (asesoría y capacitación marítima, Puerto Aysén) y de APARUC Informática.
+Hecho con React 19, TypeScript, Vite 6, Tailwind CSS 4, lucide-react y motion.
 
-## Desarrollo local
+## Trabajar en local
 
-Requiere Node.js 20.19+ o 22.12+ y npm.
+Requiere Node.js 20.19+ o 22.12+.
 
 ```sh
 npm install
-npm run dev
+npm run dev       # http://127.0.0.1:5173/
 ```
 
-Abre la dirección local que indica Vite. Para producción: `npm run build`. Para revisar la compilación: `npm run preview`.
+## Publicar
 
-## Contenido y funcionamiento
+```sh
+npm run build     # genera dist/
+npm run preview   # revisa la compilación en http://127.0.0.1:4173/
+```
 
-- Servicios y antecedentes del personal: `src/data.ts`.
-- Secciones: `src/App.tsx`; componentes y formulario: `src/components.tsx`.
-- Diseño responsive: `src/styles.css`, integrado con Tailwind CSS v4.
-- Contacto mediante enlaces de tel?fono, correo e Instagram. El formulario se retir? temporalmente; su env?o se probar? en una p?gina aparte antes de incorporarlo al sitio.
-- La cifra de 16 servicios conserva el indicador solicitado del portafolio. Las seis categorías muestran íntegramente todas las prestaciones solicitadas; no se recalcula la cifra a partir de los ítems agrupados.
-- Credenciales presentadas según los datos aportados, con atribución al personal. Verificar documentos vigentes antes de publicación.
+Cada `git push` a `main` compila y sube `dist/` a cPanel por FTP (`.github/workflows/`).
+Los datos del FTP están en los *secrets* del repositorio: `FTP_SERVER`, `FTP_USER`, `FTP_PASSWORD` y, opcional, `FTP_DIR`.
 
-## Imágenes y publicación
+### Prerenderizado
 
-`public/fjord.svg`: ilustración vectorial original de fiordos y una embarcación, utilizada como placeholder diseñado. No representa operaciones de APARUC. Las descargas de fotografía no estuvieron disponibles en el entorno de implementación. Para incorporar fotografías propias o licenciadas de la Patagonia, agregar el archivo en `public/`, reemplazar las tres referencias a `/fjord.svg` de `src/styles.css` y actualizar los textos alternativos y el pie de imagen en `src/App.tsx`.
+`npm run build` compila la web y luego genera el HTML de `index.html` e `informatica.html` con todo el texto adentro (`src/entry-server.tsx` + `scripts/prerender.mjs`). Así Google y las vistas previas de WhatsApp o Facebook leen el contenido. En el navegador, React toma ese HTML y lo activa.
 
-La ilustración se sirve localmente y se reutiliza con distintos recortes. No necesita un proveedor externo al navegar. Las tipografías usan Google Fonts con alternativas locales. La portada social es un SVG original, `public/social-cover.svg`; para redes que requieran un formato raster, exportarlo a PNG y actualizar `og:image` con la URL absoluta del dominio definitivo. Configurar también canonical y `og:url` cuando se conozca ese dominio.
+Las páginas de cada servicio (`#/soluciones/...`) se dibujan en el navegador: Google no las ve como páginas separadas.
 
-Navegación con anclas, menú móvil con Escape, servicios mediante elementos nativos `details`, enlace de salto y respeto de movimiento reducido. No se publica automáticamente.
+## Dónde está cada cosa
 
-## Estado de verificación del entorno
+| Qué | Archivo |
+|---|---|
+| Teléfono, WhatsApp, correo e Instagram (marítimo e Informática, cada uno con su número) | `src/contacto.ts` |
+| Portada y secciones | `src/App.tsx` |
+| Header, logo, menú y animaciones | `src/components.tsx` |
+| Servicios, sectores y credenciales | `src/data.ts` |
+| Páginas de cada servicio y su normativa | `src/SolutionPage.tsx`, `src/solutionContent.ts` |
+| APARUC Informática | `informatica.html`, `src/Informatica.tsx` |
+| Estilos | `src/styles.css` |
+| Fotos y logos | `public/` |
+| Imagen al compartir en redes (1200×630) | `public/og-aparuc.jpg`, `public/og-informatica.jpg` |
 
-La instalación se intentó con npm y en modo offline. El entorno restringe el acceso de red y no contiene las dependencias React/Tailwind necesarias en caché. Por ello, no fue posible completar la instalación ni verificar la compilación o el renderizado en navegador. Ejecutar `npm install`, `npm run build` y `npm run dev` en un entorno con acceso al registro npm antes de considerar validada la entrega para producción.
+## Imágenes
+
+- Fotos en WebP, redimensionadas según cómo se muestran (logos 660 px; fotos de tarjetas 900 px; fondos 1280 px).
+- Los originales en alta calidad están en `fotos-originales/`. Esa carpeta no se publica ni se sube a git.
+- Si se reemplaza una foto, conviene cambiarle el nombre para que el navegador no muestre la versión anterior guardada.
+
+## Compartir el proyecto
+
+Copiar la carpeta sin `node_modules/`, `dist/` ni `fotos-originales/`. En el otro equipo ejecutar `npm ci` y `npm run dev`.
+La web no se abre con doble clic en `index.html`: hay que usar `npm run dev` o `npm run preview`.
+
+## Pruebas
+
+`node .validation/check-service-pages.cjs` revisa que cada servicio tenga su página y su normativa.
+
+## Antes de publicar
+
+Revisar con el cliente que los textos, cifras y certificaciones estén vigentes.

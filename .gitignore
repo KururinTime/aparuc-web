@@ -9,3 +9,7 @@ aparuc-web-para-compartir.zip
 !.env.example
 
 dist.zip
+
+# Copias originales de fotos (no se publican)
+fotos-originales/
+dist-ssr/

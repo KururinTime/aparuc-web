@@ -2,10 +2,11 @@
 import { ArrowUpRight, ArrowLeft, Phone, Mail } from 'lucide-react';
 import { Header, Logo } from './components';
 import { services } from './data';
+import { contacto } from './contacto';
 import { solutionContent, serviceRegulations, serviceSlug } from './solutionContent';
 
 export function SolutionRouter({ home }: { home: ReactNode }) {
-  const [hash, setHash] = useState(window.location.hash);
+  const [hash, setHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash);
   useEffect(() => {
     const update = () => setHash(window.location.hash);
     window.addEventListener('hashchange', update);
@@ -88,14 +89,14 @@ function SolutionPage({ index, itemIndex }: { index: number; itemIndex: number }
             <h2>Consulta a ApaRuc</h2>
             <p>Cuéntanos qué necesitas para coordinar la asesoría de tu operación marítima.</p>
             <div className="contact-links">
-              <a href="tel:+56991370267"><Phone size={22}/><span><small>LLÁMANOS</small>+56 9 9137 0267</span></a>
-              <a href={`mailto:m.apablaza@aparuc.cl?subject=${encodeURIComponent(`Consulta: ${selected}`)}&body=${encodeURIComponent(contactText)}`}><Mail size={22}/><span><small>ESCRÍBENOS</small>m.apablaza@aparuc.cl</span></a>
+              <a href={contacto.telHref}><Phone size={22}/><span><small>LLÁMANOS</small>{contacto.telefonoVisible}</span></a>
+              <a href={`mailto:${contacto.correo}?subject=${encodeURIComponent(`Consulta: ${selected}`)}&body=${encodeURIComponent(contactText)}`}><Mail size={22}/><span><small>ESCRÍBENOS</small>{contacto.correo}</span></a>
             </div>
             <p>Puerto Aysén · Patagonia Chilena</p>
           </div>
           <form className="solution-form" onSubmit={event => {
             event.preventDefault();
-            window.open(`https://wa.me/56991370267?text=${encodeURIComponent(contactText)}`, '_blank', 'noopener,noreferrer');
+            window.open(`https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contactText)}`, '_blank', 'noopener,noreferrer');
           }}>
             <label htmlFor="servicio-consultado">Servicio de interés</label>
             <input id="servicio-consultado" name="servicio" value={selected} readOnly />
@@ -113,6 +114,6 @@ function SolutionPage({ index, itemIndex }: { index: number; itemIndex: number }
         {solutionContent.map((s, i) => i !== index && <a className="text-link" href={`#/soluciones/${s.slug}`} key={s.slug}>{services[i].title}<ArrowUpRight size={16}/></a>)}
       </nav>
     </main>
-    <footer><div className="container"><Logo/><p>Puerto Aysén · Patagonia Chilena</p><a href="tel:+56991370267">+56 9 9137 0267</a><p>© {new Date().getFullYear()} ApaRuc</p></div></footer>
+    <footer><div className="container"><Logo/><p>Puerto Aysén · Patagonia Chilena</p><a href={contacto.telHref}>{contacto.telefonoVisible}</a><p>© {new Date().getFullYear()} ApaRuc</p></div></footer>
   </>;
 }
