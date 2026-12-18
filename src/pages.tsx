@@ -1,9 +1,11 @@
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowRight, ArrowUpRight, MapPin, ChevronDown, Check, Award, Target, HeartHandshake, Anchor, Phone, Mail, Instagram, ShieldCheck, Compass, GraduationCap, Layers } from 'lucide-react';
+import { equipo } from './equipo';
 import { ContactBand, PageHero, Reveal, SectionTitle } from './components';
 import { solutionContent } from './solutionContent';
 import { services, sectors, credentials, expertise } from './data';
 import { contacto } from './contacto';
-import { servicePath } from './routes';
+import { SITE, servicePath } from './routes';
 
 const pillars=[{icon:Award,title:'Experiencia',text:'Más de 30 años de trayectoria en el ámbito marítimo.'},{icon:Target,title:'Soluciones a medida',text:'Servicios adaptados a las necesidades de cada operación.'},{icon:HeartHandshake,title:'Compromiso',text:'Acompañamiento responsable, cercano y permanente.'},{icon:Anchor,title:'Cobertura',text:'Atención a puertos, terminales, plantas, naves y embarcaciones, centros de cultivos y artefactos navales.'}];
 const advantages=[{icon:Layers,title:'Soluciones integrales',text:'Un solo proveedor para diversas necesidades de cumplimiento marítimo.'},{icon:MapPin,title:'Presencia en la Patagonia',text:'Base en Puerto Aysén, cerca de las operaciones salmoneras.'},{icon:ShieldCheck,title:'Respaldo normativo',text:'Experiencia y habilitación ante la Autoridad Marítima, respaldado por la Organización Marítima Internacional.'},{icon:GraduationCap,title:'Capacitación especializada',text:'Personal con formación y certificaciones OMI.'}];
@@ -14,6 +16,7 @@ const summaries=[
   {path:'/servicios/',title:'Servicios',text:'Inspecciones, auditorías, seguridad de navegación, emergencias, mercancías peligrosas, capacitación y asesoría normativa.',img:'/seguridad-navegacion.webp',w:900,h:506,alt:'Personal junto a una embarcación menor durante una maniobra en el agua'},
   {path:'/cursos/',title:'Cursos',text:'Capacitaciones para el personal de la industria marítima, portuaria y acuícola.',img:'/capacitacion-maritima.webp',w:900,h:506,alt:'Instructor de APARUC impartiendo una capacitación marítima a un grupo de participantes'},
   {path:'/certificaciones/',title:'Certificaciones',text:'Formación, habilitaciones y resolución DIRECTEMAR que respaldan nuestro trabajo.',img:'/experiencia-respaldada.webp',w:800,h:1061,alt:'Integrante de APARUC frente a una cámara hiperbárica del Hospital San Pablo'},
+  {path:'/equipo/',title:'Equipo',text:'Personal capacitado con trayectoria en la Armada de Chile, la medicina hiperbárica y las urgencias.',img:'/equipo-aparuc.webp',w:900,h:562,alt:'José Miguel Apablaza, Manuel Saavedra y Gabriela Díaz con ropa institucional de APARUC'},
   {path:'/sectores/',title:'Sectores',text:'Centros de cultivo, naves, instalaciones portuarias, mercancías peligrosas y navegación en fiordos y canales.',img:'/centros-de-cultivo.webp',w:900,h:496,alt:'Vista aérea de un centro de cultivo con balsas jaula y embarcaciones en un fiordo'},
   {path:'/contacto/',title:'Contacto',text:'Llámanos, escríbenos o conversemos por WhatsApp desde Puerto Aysén.',img:'/naves-y-embarcaciones.webp',w:900,h:900,alt:'Nave de pasajeros y embarcaciones atracadas en un puerto patagónico bajo un arcoíris'},
 ];
@@ -26,7 +29,7 @@ export function HomePage(){return <>
 
 export function NosotrosPage(){return <>
 <PageHero eyebrow="NUESTRO RUMBO" title="Comprometidos con la seguridad y el desarrollo marítimo" description="Más de 30 años de experiencia marítima al servicio de la industria acuícola, desde Puerto Aysén."/>
-<section className="section about"><div className="container"><div className="about-grid"><Reveal className="about-visual"><div className="about-photo" role="img" aria-label="Personal con equipos de protección durante una maniobra de izaje entre embarcaciones"/><div className="image-caption"><Anchor size={19}/><span>Conocimiento del mar.<br/><b>Compromiso con tu operación.</b></span></div><div className="experience-tag"><strong>+30</strong><span>AÑOS DE EXPERIENCIA<br/>MARÍTIMA</span></div></Reveal><div><Reveal><p>En APARUC conectamos la experiencia marítima con las necesidades de la industria acuícola. Asesoramos y capacitamos a empresas salmoneras y proveedores marítimos para fortalecer el cumplimiento normativo, la seguridad de navegación y la formación de sus trabajadores.</p><p>Conocemos las exigencias del transporte marítimo, las embarcaciones prestadoras de servicios, los centros de cultivos, artefactos navales, retiro de mortalidad, transporte de MERPEL, aguas negras y todo lo relacionado en el ámbito marítimo. Por eso, acompañamos cada operación con una mirada práctica y cercana.</p><a className="text-link" href="/contacto/">Conversemos sobre tu operación<ArrowUpRight size={18}/></a></Reveal></div></div><div className="pillars">{pillars.map(p=><Reveal key={p.title} className="pillar">{p.icon===Award&&<img className="experience-portrait" src="/experiencia-personal.webp" alt="Integrante de APARUC" width={600} height={714} loading="lazy"/>}{p.icon===Target&&<img className="experience-portrait" src="/soluciones-a-medida.webp" alt="Maniobra de izaje de una embarcación con grúa" width={600} height={1067} loading="lazy"/>}{p.icon===HeartHandshake&&<img className="experience-portrait" src="/compromiso.webp" alt="Personal con equipos de protección revisando la sujeción de un contenedor a bordo" width={800} height={600} loading="lazy"/>}{p.icon===Anchor&&<img className="experience-portrait" src="/cobertura.webp" alt="Cubierta de una embarcación con cilindros de gas, carga y una grúa" width={800} height={600} loading="lazy"/>}<p.icon size={27} strokeWidth={1.4}/><h3>{p.title}</h3><p>{p.text}</p></Reveal>)}</div></div></section>
+<section className="section about"><div className="container"><div className="about-grid"><Reveal className="about-visual"><div className="about-photo" role="img" aria-label="Personal con equipos de protección durante una maniobra de izaje entre embarcaciones"/><div className="image-caption"><Anchor size={19}/><span>Conocimiento del mar.<br/><b>Compromiso con tu operación.</b></span></div><div className="experience-tag"><strong>+30</strong><span>AÑOS DE EXPERIENCIA<br/>MARÍTIMA</span></div></Reveal><div><Reveal><p>En APARUC conectamos la experiencia marítima con las necesidades de la industria acuícola. Asesoramos y capacitamos a empresas salmoneras y proveedores marítimos para fortalecer el cumplimiento normativo, la seguridad de navegación y la formación de sus trabajadores.</p><p>Conocemos las exigencias del transporte marítimo, las embarcaciones prestadoras de servicios, los centros de cultivos, artefactos navales, retiro de mortalidad, transporte de MERPEL, aguas negras y todo lo relacionado en el ámbito marítimo. Por eso, acompañamos cada operación con una mirada práctica y cercana.</p><a className="text-link" href="/equipo/">Conoce a nuestro equipo<ArrowUpRight size={18}/></a><br/><a className="text-link" href="/contacto/">Conversemos sobre tu operación<ArrowUpRight size={18}/></a></Reveal></div></div><div className="pillars">{pillars.map(p=><Reveal key={p.title} className="pillar">{p.icon===Award&&<img className="experience-portrait" src="/experiencia-personal.webp" alt="Integrante de APARUC" width={600} height={714} loading="lazy"/>}{p.icon===Target&&<img className="experience-portrait" src="/soluciones-a-medida.webp" alt="Maniobra de izaje de una embarcación con grúa" width={600} height={1067} loading="lazy"/>}{p.icon===HeartHandshake&&<img className="experience-portrait" src="/compromiso.webp" alt="Personal con equipos de protección revisando la sujeción de un contenedor a bordo" width={800} height={600} loading="lazy"/>}{p.icon===Anchor&&<img className="experience-portrait" src="/cobertura.webp" alt="Cubierta de una embarcación con cilindros de gas, carga y una grúa" width={800} height={600} loading="lazy"/>}<p.icon size={27} strokeWidth={1.4}/><h3>{p.title}</h3><p>{p.text}</p></Reveal>)}</div></div></section>
 <ContactBand/>
 </>}
 
@@ -57,6 +60,41 @@ export function CertificacionesPage(){return <>
 <PageHero eyebrow="RESPALDO Y CONOCIMIENTO" title="Experiencia respaldada por formación y habilitaciones" description="Preparación técnica para enfrentar los desafíos de una industria exigente."/>
 <section className="section credentials"><div className="container"><div className="credential-grid"><div><Reveal className="resolution resolution-first"><ShieldCheck size={33}/><div><span>RESOLUCIÓN DIRECTEMAR</span><h2 className="resolution-title">D.G.T.M. y M.M. Ord.<br/>N.º 12.600/01/288</h2></div></Reveal><Reveal><img className="credential-photo" src="/experiencia-respaldada.webp" alt="Integrante de APARUC frente a una cámara hiperbárica del Hospital San Pablo" width={800} height={1061} loading="lazy"/></Reveal></div><Reveal><div className="credential-list">{credentials.map(c=><div key={c}><span className="check-icon"><Check size={16}/></span><p>{c}</p></div>)}</div></Reveal></div></div></section>
 <ContactBand/>
+</>}
+
+/** Pestañas del personal (patrón WAI-ARIA "tabs"): flechas, Inicio y Fin cambian de persona. */
+function EquipoTabs(){
+  const[active,setActive]=useState(0);
+  const tabs=useRef<(HTMLButtonElement|null)[]>([]);
+  const select=(i:number)=>{const next=(i+equipo.length)%equipo.length;setActive(next);tabs.current[next]?.focus()};
+  const onKey=(e:KeyboardEvent<HTMLDivElement>)=>{
+    const moves:Record<string,number>={ArrowRight:active+1,ArrowDown:active+1,ArrowLeft:active-1,ArrowUp:active-1,Home:0,End:equipo.length-1};
+    if(e.key in moves){e.preventDefault();select(moves[e.key])}
+  };
+  return <div className="team">
+    <div className="team-tabs" role="tablist" aria-label="Personal capacitado" onKeyDown={onKey}>
+      {equipo.map((p,i)=><button key={p.id} ref={el=>{tabs.current[i]=el}} id={`tab-${p.id}`} role="tab" type="button" aria-selected={active===i} aria-controls={`panel-${p.id}`} tabIndex={active===i?0:-1} onClick={()=>setActive(i)}>{p.foto?<img className="team-initials" src={p.foto.mini} alt="" width={44} height={44}/>:<span className="team-initials" aria-hidden="true">{p.iniciales}</span>}<strong>{p.nombre}</strong></button>)}
+    </div>
+    {equipo.map((p,i)=><div key={p.id} id={`panel-${p.id}`} className="team-panel" role="tabpanel" aria-labelledby={`tab-${p.id}`} tabIndex={0} hidden={active!==i}>
+      <div className={p.foto?'team-head team-head-photo':'team-head'}>
+        {p.foto?<img className="team-photo" src={p.foto.src} alt={p.foto.alt} width={p.foto.width} height={p.foto.height}/>:<span className="team-initials team-initials-large" aria-hidden="true">{p.iniciales}</span>}
+        <div><h2>{p.nombre}</h2></div>
+      </div>
+      {p.resumen.map(t=><p key={t}>{t}</p>)}
+      <h3>Áreas de especialidad</h3>
+      <ul className="team-areas">{p.areas.map(a=><li key={a}><Check size={14}/>{a}</li>)}</ul>
+    </div>)}
+  </div>;
+}
+
+/** Datos estructurados (schema.org) para que Google relacione a cada integrante con APARUC. */
+const equipoJsonLd=JSON.stringify({'@context':'https://schema.org','@graph':equipo.map(p=>({'@type':'Person',name:p.nombre,url:`${SITE}/equipo/`,...(p.foto?{image:SITE+p.foto.src}:{}),knowsAbout:p.areas,worksFor:{'@type':'Organization',name:'APARUC',url:SITE}}))}).replace(/</g,'\\u003c');
+
+export function EquipoPage(){return <>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:equipoJsonLd}}/>
+<PageHero eyebrow="NUESTRO EQUIPO" title="Personal capacitado" description="Profesionales con trayectoria en la Armada de Chile, la medicina hiperbárica y la atención de urgencias, al servicio de cada operación."/>
+<section className="section credentials"><div className="container"><EquipoTabs/></div></section>
+<ContactBand text="Cuéntanos qué necesita tu operación y te ponemos en contacto con el especialista adecuado."/>
 </>}
 
 export function SectoresPage(){return <>

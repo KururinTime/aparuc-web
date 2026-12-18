@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { Footer, Header } from './components';
 import { SolutionPage } from './SolutionPage';
-import { CertificacionesPage, ContactoPage, CursosPage, HomePage, NosotrosPage, NotFoundPage, SectoresPage, ServiciosPage } from './pages';
+import { CertificacionesPage, ContactoPage, CursosPage, EquipoPage, HomePage, NosotrosPage, NotFoundPage, SectoresPage, ServiciosPage } from './pages';
 import { findRoute, normalizePath } from './routes';
 
 const pages: Record<string, ComponentType> = {
@@ -10,6 +10,7 @@ const pages: Record<string, ComponentType> = {
   '/servicios/': ServiciosPage,
   '/cursos/': CursosPage,
   '/certificaciones/': CertificacionesPage,
+  '/equipo/': EquipoPage,
   '/sectores/': SectoresPage,
   '/contacto/': ContactoPage,
 };
