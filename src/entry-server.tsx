@@ -3,8 +3,8 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import { Informatica } from './Informatica';
+import { routes, SITE } from './routes';
 
-export const pages: Record<string, () => string> = {
-  'index.html': () => renderToString(<App />),
-  'informatica.html': () => renderToString(<Informatica />),
-};
+export { routes, SITE };
+export const renderPage = (path: string) => renderToString(<App path={path} />);
+export const renderInformatica = () => renderToString(<Informatica />);

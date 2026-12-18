@@ -387,3 +387,32 @@
     align-items: center;
   }
 }
+
+/* ===== Páginas separadas por sección ===== */
+/* Sección actual marcada en el menú */
+.desktop-nav a[aria-current=page]{color:var(--teal)}.desktop-nav a[aria-current=page]:after{width:100%}.mobile-nav a[aria-current=page]{color:var(--teal)}
+/* Encabezado de páginas interiores */
+.solution-hero .button{margin-top:10px}
+/* Títulos que pasaron de h3 a h2 (cada página tiene su h1) conservan su tamaño */
+.service-card .service-card-title{color:var(--white);font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.4px;max-width:290px;margin-bottom:12px;min-height:54px}
+.sector-card .sector-title{font-size:18px;line-height:1.4;font-weight:650;letter-spacing:-.4px;max-width:290px;margin-bottom:12px}
+.resolution .resolution-title{font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.4px;margin:8px 0}
+.resolution-first{margin-top:0}
+.expertise-page{margin-top:0;border-top:0;padding-top:0}.expertise-page>.text-link{margin-top:30px}
+/* Resumen de secciones en la portada */
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:10px}
+.summary-card a{display:flex;flex-direction:column;height:100%;background:var(--white);border:1px solid #8FA6B855;border-radius:4px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.summary-card a:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0A1F331f}
+.summary-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.summary-index{margin:20px 24px 0;font-size:11px;letter-spacing:1px;color:#4d6880}
+.summary-card h3{margin:6px 24px 8px;font-size:21px}
+.summary-card p{flex:1;margin:0 24px 18px;font-size:14px;line-height:1.8}
+.summary-more{display:inline-flex;align-items:center;gap:8px;margin:0 24px 22px;color:#12766c;font-size:13px;font-weight:700}
+/* Banda de contacto al final de cada página */
+.page-cta{background:var(--navy);color:var(--white);padding:70px 0}
+.page-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.page-cta h2{color:var(--white);margin-bottom:10px}
+.page-cta p:not(.eyebrow){color:#C5D4DF;margin:0;max-width:520px}
+.page-cta-buttons{display:flex;flex-wrap:wrap;gap:13px}
+@media(max-width:900px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-cta-inner{flex-direction:column;align-items:flex-start;gap:28px}}
+@media(max-width:640px){.summary-grid{grid-template-columns:1fr;gap:16px}.service-card .service-card-title{font-size:21px;min-height:0;max-width:300px}.sector-card .sector-title{font-size:19px;max-width:100%}.page-cta{padding:55px 0}.page-cta-buttons{flex-direction:column;align-items:stretch;width:100%}}
