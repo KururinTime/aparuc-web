@@ -31,11 +31,11 @@ export const equipo: Persona[] = [
     iniciales: 'MS',
     cargo: 'Enfermero de Sumersión · Medicina Hiperbárica · Buzo Comercial',
     resumen: [
-      '20 años en la Armada de Chile, trabajando en urgencias, rescate y seguridad en operaciones de buceo. Es operador de cámara hiperbárica en el Hospital San Pablo de Coquimbo.',
+      '20 años en la Armada de Chile, trabajando en urgencias, rescate y seguridad en operaciones de buceo. Actualmente se desempeña como jefe de cámara hiperbárica.',
       'Además es instructor de primeros auxilios aplicados al buceo, física del buceo y tablas de descompresión. Es Ingeniero en Prevención de Riesgos y tiene las certificaciones PHTLS y TCCC.',
     ],
     areas: ['Medicina hiperbárica', 'Buceo comercial', 'Urgencias y rescate', 'Primeros auxilios en buceo', 'Prevención de riesgos', 'Docencia y relatoría'],
-    foto: { src: '/equipo-manuel-saavedra.webp', mini: '/equipo-manuel-saavedra-mini.webp', width: 600, height: 714, alt: 'Manuel Saavedra Hormazábal con polera de APARUC en la entrada de la cámara hiperbárica del Hospital San Pablo' },
+    foto: { src: '/equipo-manuel-saavedra.webp', mini: '/equipo-manuel-saavedra-mini.webp', width: 600, height: 714, alt: 'Manuel Saavedra Hormazábal con polera de APARUC en la entrada de una cámara hiperbárica' },
   },
   {
     id: 'gabriela-diaz',
@@ -43,7 +43,8 @@ export const equipo: Persona[] = [
     iniciales: 'GD',
     cargo: 'Enfermera Universitaria · Magíster en Dirección y Gestión Estratégica en Salud',
     resumen: [
-      'Es enfermera clínica en el Servicio de Urgencia adulto y pediátrico del Hospital de Puerto Aysén. Fue encargada clínica y administrativa de una cámara hiperbárica, donde atendía enfermedades descompresivas del buceo.',
+      'Actualmente se desempeña como jefa de urgencia (S), donde lidera al equipo clínico y coordina la atención de pacientes adultos y pediátricos, incluidos casos críticos que requieren respuesta inmediata.',
+      'Complementa esa labor como jefa de cámara hiperbárica, a cargo de su gestión clínica y administrativa y de la atención de enfermedades descompresivas del buceo.',
       'También tiene experiencia en calidad y acreditación en salud y en vigilancia epidemiológica. Está certificada en ACLS y RCP/DEA.',
     ],
     areas: ['Urgencias y paciente crítico', 'Enfermería hiperbárica', 'Soporte vital avanzado (ACLS)', 'Manejo avanzado de heridas', 'Calidad y acreditación', 'Gestión y salud pública'],
