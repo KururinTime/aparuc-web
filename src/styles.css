@@ -433,10 +433,13 @@
 .team-areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .team-areas li{display:flex;align-items:center;gap:10px;background:var(--ocean);color:var(--white);border:1px solid var(--teal);border-radius:3px;padding:8px 12px;font-size:12px}
 .team-areas svg{color:var(--teal)}
+.team-formacion{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.team-formacion li{position:relative;padding:9px 0 9px 16px;border-bottom:1px solid #8FA6B840;font-size:13px;line-height:1.55}
+.team-formacion li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
 img.team-initials{object-fit:cover}
 .team-head-photo{display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;align-items:end;margin-bottom:20px}
 .team-head-photo h2{margin-bottom:0}
 .team-photo{display:block;width:100%;height:auto;aspect-ratio:600/714;object-fit:cover;border-radius:4px;border-bottom:3px solid var(--teal)}
 @media(min-width:901px){.summary-card:last-child:nth-child(3n+1){grid-column:2}}
 @media(max-width:900px){.team{grid-template-columns:1fr;gap:24px}.team-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.team-tabs [role=tab]{border-left-width:1px;border-bottom:3px solid transparent}.team-tabs [role=tab][aria-selected=true]{border-left-color:var(--teal);border-bottom-color:var(--signal)}}
-@media(max-width:640px){.team-tabs{grid-template-columns:1fr;gap:8px}.team-tabs [role=tab]{padding:11px 14px}.team-panel{padding:24px 20px}.team-initials-large{width:56px;height:56px;font-size:18px;margin-bottom:14px}.team-areas{grid-template-columns:1fr}.team-head-photo{grid-template-columns:1fr;gap:18px}.team-photo{max-width:240px}}
+@media(max-width:640px){.team-tabs{grid-template-columns:1fr;gap:8px}.team-tabs [role=tab]{padding:11px 14px}.team-panel{padding:24px 20px}.team-initials-large{width:56px;height:56px;font-size:18px;margin-bottom:14px}.team-areas,.team-formacion{grid-template-columns:1fr}.team-head-photo{grid-template-columns:1fr;gap:18px}.team-photo{max-width:240px}}

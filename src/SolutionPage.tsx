@@ -15,7 +15,7 @@ export function SolutionPage({ index, itemIndex }: { index: number; itemIndex: n
   const regulations = individual ? serviceRegulations[index][itemIndex].map(i => solution.regulations[i]) : solution.regulations;
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
-  const contactText = `Hola ApaRuc, ${name.trim() ? `soy ${name.trim()}. ` : ''}Me interesa ${title}. ${message.trim()}`.trim();
+  const contactText = `Hola APARUC, ${name.trim() ? `soy ${name.trim()}. ` : ''}Me interesa ${title}. ${message.trim()}`.trim();
   return <>
     <PageHero
       eyebrow={`SOLUCIÓN ${String(index + 1).padStart(2, '0')} / 06`}
@@ -51,13 +51,13 @@ export function SolutionPage({ index, itemIndex }: { index: number; itemIndex: n
       <div className="container solution-contact-grid">
         <div>
           <p className="eyebrow"><span />CONVERSEMOS SOBRE TU OPERACIÓN</p>
-          <h2>Consulta a ApaRuc</h2>
+          <h2>Consulta a APARUC</h2>
           <p>Cuéntanos qué necesitas para coordinar la asesoría de tu operación marítima.</p>
           <div className="contact-links">
             <a href={contacto.telHref}><Phone size={22}/><span><small>LLÁMANOS</small>{contacto.telefonoVisible}</span></a>
             <a href={`mailto:${contacto.correo}?subject=${encodeURIComponent(`Consulta: ${title}`)}&body=${encodeURIComponent(contactText)}`}><Mail size={22}/><span><small>ESCRÍBENOS</small>{contacto.correo}</span></a>
           </div>
-          <p>Puerto Aysén · Patagonia Chilena</p>
+          <p>Puerto Aysén · Patagonia chilena</p>
         </div>
         <form className="solution-form" onSubmit={event => {
           event.preventDefault();

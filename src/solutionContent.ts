@@ -148,7 +148,7 @@ export const solutionContent = [
       ],
       [
         "D.S. N° 44 — prevención de riesgos laborales",
-        "El art. 16 obliga a la entidad empleadora a capacitar a las personas trabajadoras en riesgos laborales. Los cursos de ApaRuc complementan ese cumplimiento."
+        "El art. 16 obliga a la entidad empleadora a capacitar a las personas trabajadoras en riesgos laborales. Los cursos de APARUC complementan ese cumplimiento."
       ]
     ]
   },
